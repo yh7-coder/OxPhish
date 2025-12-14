@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <meta name="description" content="OxPhish-Defender - Professional phishing URL detection and analysis engine. Analyze suspicious URLs with advanced heuristics, brand impersonation detection, and real-time threat intelligence.">
+    <meta name="theme-color" content="#0a0f1a">
+    <meta property="og:title" content="OxPhish-Defender - Phishing URL Scanner">
+    <meta property="og:description" content="Professional-grade phishing detection engine with OSINT-style analysis">
+    <title>OxPhish-Defender - Phishing URL Scanner</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                </div>
+                <span class="logo-text">OxPhish-Defender</span>
+            </a>
+            <nav class="nav">
+                <span class="nav-badge">v1.0</span>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section id="hero-section" class="hero-section">
+            <div class="hero-container">
+                <div class="hero-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                    <span>Enterprise-Grade Security</span>
+                </div>
+                <h1 class="hero-title">
+                    Detect Phishing URLs<br>
+                    <span class="gradient-text">Before They Strike</span>
+                </h1>
+                <p class="hero-description">
+                    Professional phishing detection powered by OSINT analysis, brand impersonation detection, and advanced heuristics. Protect yourself from malicious URLs.
+                </p>
+                <div class="url-input-container">
+                    <div class="url-input-wrapper">
+                        <div class="url-input-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"/>
+                                <path d="m21 21-4.35-4.35"/>
+                            </svg>
+                        </div>
+                        <input type="text" id="url-input" class="url-input" placeholder="Enter URL to analyze (e.g., https://example.com)" autocomplete="off">
+                        <button id="scan-button" class="scan-button">
+                            <span class="scan-button-text">Scan URL</span>
+                            <svg class="scan-button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="url-input-hint">Paste any suspicious URL to analyze its security risk</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="scanning-section" class="scanning-section hidden">
+            <div class="scanning-container">
+                <div class="scanning-animation">
+                    <div class="scanning-ring"></div>
+                    <div class="scanning-ring"></div>
+                    <div class="scanning-ring"></div>
+                    <div class="scanning-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                </div>
+                <h2 class="scanning-title">Analyzing URL</h2>
+                <p class="scanning-status" id="scanning-status">Validating URL format...</p>
+                <div class="scanning-progress">
+                    <div class="scanning-progress-bar" id="scanning-progress-bar"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="result-section" class="result-section hidden">
+            <div class="result-container">
+                <div class="result-header">
+                    <button id="back-button" class="back-button">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7"/>
+                        </svg>
+                        <span>New Scan</span>
+                    </button>
+                    <div class="result-url" id="result-url"></div>
+                </div>
+
+                <div class="result-grid">
+                    <div class="risk-card">
+                        <div class="risk-gauge-container">
+                            <canvas id="risk-gauge" width="200" height="200"></canvas>
+                            <div class="risk-score-display">
+                                <span class="risk-score-value" id="risk-score-value">0</span>
+                                <span class="risk-score-label">Risk Score</span>
+                            </div>
+                        </div>
+                        <div class="verdict-badge" id="verdict-badge">
+                            <span class="verdict-text" id="verdict-text">Analyzing...</span>
+                        </div>
+                        <div class="confidence-badge" id="confidence-badge">
+                            <span>Confidence: </span>
+                            <span id="confidence-text">Medium</span>
+                        </div>
+                    </div>
+
+                    <div class="details-card">
+                        <h3 class="card-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14,2 14,8 20,8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                            </svg>
+                            Analysis Signals
+                        </h3>
+                        <div class="signals-grid" id="signals-grid"></div>
+                    </div>
+
+                    <div class="indicators-card">
+                        <h3 class="card-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="8" x2="12" y2="12"/>
+                                <line x1="12" y1="16" x2="12.01" y2="16"/>
+                            </svg>
+                            Threat Indicators
+                        </h3>
+                        <ul class="indicators-list" id="indicators-list"></ul>
+                    </div>
+
+                    <div class="recommendation-card" id="recommendation-card">
+                        <div class="recommendation-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                                <line x1="12" y1="9" x2="12" y2="13"/>
+                                <line x1="12" y1="17" x2="12.01" y2="17"/>
+                            </svg>
+                        </div>
+                        <div class="recommendation-content">
+                            <h4 class="recommendation-title">Security Recommendation</h4>
+                            <p class="recommendation-text" id="recommendation-text"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scan-duration" id="scan-duration"></div>
+            </div>
+        </section>
+
+        <section id="error-section" class="error-section hidden">
+            <div class="error-container">
+                <div class="error-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="15" y1="9" x2="9" y2="15"/>
+                        <line x1="9" y1="9" x2="15" y2="15"/>
+                    </svg>
+                </div>
+                <h2 class="error-title">Scan Failed</h2>
+                <p class="error-message" id="error-message">An error occurred while scanning the URL.</p>
+                <button id="retry-button" class="retry-button">Try Again</button>
+            </div>
+        </section>
+
+        <section id="features-section" class="features-section">
+            <div class="features-container">
+                <h2 class="features-title">Powered by Advanced Security Analysis</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                <path d="M9 12l2 2 4-4"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">URL Validation</h3>
+                        <p class="feature-description">Strict validation with DNS resolution and TLD verification</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14,2 14,8 20,8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Domain Intelligence</h3>
+                        <p class="feature-description">WHOIS analysis, domain age, and TLD reputation scoring</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Brand Detection</h3>
+                        <p class="feature-description">Typosquatting and homoglyph attack identification</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                <polyline points="7.5,4.21 12,6.81 16.5,4.21"/>
+                                <polyline points="7.5,19.79 7.5,14.6 3,12"/>
+                                <polyline points="21,12 16.5,14.6 16.5,19.79"/>
+                                <polyline points="3.27,6.96 12,12.01 20.73,6.96"/>
+                                <line x1="12" y1="22.08" x2="12" y2="12"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Content Analysis</h3>
+                        <p class="feature-description">Login form detection and phishing keyword scanning</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                    <span>OxPhish-Defender</span>
+                </div>
+                <p class="footer-text">Professional phishing detection engine powered by OSINT analysis</p>
+            </div>
+            <div class="footer-note">
+                <p>For educational and security research purposes</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
