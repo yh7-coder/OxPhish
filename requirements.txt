@@ -1,0 +1,7 @@
+beautifulsoup4>=4.14.3
+dnspython>=2.8.0
+fastapi>=0.124.4
+httpx>=0.28.1
+pydantic>=2.12.5
+python-whois>=0.9.6
+uvicorn>=0.38.0
